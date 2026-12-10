@@ -1,0 +1,88 @@
+/* All images stay mounted for real crossfades, even before the first transition. */
+.flowing-hero .hero-image-deck { position: absolute; inset: 0 0 0 18%; z-index: -2; overflow: hidden; }
+.flowing-hero .hero-photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.05s ease-in-out; }
+.flowing-hero .hero-photo.is-current { opacity: 1; z-index: 1; }
+.flowing-hero .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; transform: scale(1.02); transition: transform 7s ease; }
+.flowing-hero .hero-photo.is-current img { transform: scale(1.07); }
+.home .flowing-hero:after { background: linear-gradient(90deg, var(--flow-base) 0%, #fcfaf7f5 24%, #fcfaf7cf 37%, #fcfaf74d 57%, transparent 80%); }
+[data-theme='dark'] .home .flowing-hero:after { background: linear-gradient(90deg,#191a19fa 0%,#191a19e8 25%,#191a19c2 38%,#191a1940 66%,transparent 85%); }
+.hero-pagination { display: flex; align-items: center; gap: 9px; margin-top: 23px; width: fit-content; }
+.hero-page-number { font-size: .71rem; letter-spacing: .13em; margin-right: 5px; }
+.hero-segment { height: 26px; width: 38px; border: 0; background: transparent; padding: 0; position: relative; }
+.hero-segment::before { content: ''; position: absolute; inset: 12px 0 auto; height: 2px; border-radius: 2px; background: var(--border); }
+.hero-segment span { position: absolute; inset: 11px 0 auto; height: 4px; border-radius: 4px; background: var(--accent); transform-origin: left; }
+.hero-segment span.is-running { animation: hero-progress var(--slide-duration) linear both; }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.flowing-hero .hero-transport { z-index: 3; }
+@media(max-width:760px) {
+  /* Landscape photographs should remain landscape on phones. Keep the
+     image deck in document flow, and place the copy on its own surface. */
+  .home .flowing-hero {
+    display: block;
+    min-height: 0;
+    height: auto;
+    background: var(--flow-base);
+    color: var(--text);
+  }
+  .flowing-hero .hero-image-deck {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--flow-base);
+  }
+  .flowing-hero .hero-photo img,
+  .flowing-hero .hero-photo.is-current img {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+    transition: none;
+  }
+  .home .flowing-hero::after,
+  [data-theme='dark'] .home .flowing-hero::after { display: none; }
+  .home .flowing-hero .hero-copy { padding-block: 24px 0; }
+  .home .flowing-hero .hero-copy h1 { text-shadow: none; }
+  .home .flowing-hero .hero-copy p { margin: 12px 0 18px; }
+  .flowing-hero .hero-pagination { margin-top: 18px; min-height: 44px; }
+  .flowing-hero .hero-transport {
+    position: static;
+    justify-content: flex-end;
+    width: 92%;
+    margin: 6px auto 0;
+    padding-bottom: 20px;
+    gap: 8px;
+  }
+  .flowing-hero .hero-transport .slider-control { width: 44px; height: 44px; min-height: 44px; }
+  .hero-segment { width: 30px; min-height: 44px; }
+  .hero-segment::before { top: 21px; }
+  .hero-segment span { top: 20px; }
+  /* The desktop strip overlaps the hero; mobile should not cover controls. */
+  .home .section-band--intro .overlap { margin-top: 0; }
+}
+/* At common phone widths, keep the progress and transport on one row.
+   Narrower phones retain separate rows so touch targets never overlap. */
+@media (min-width: 360px) and (max-width: 760px) {
+  .home .flowing-hero .hero-copy { padding-bottom: 20px; }
+  .flowing-hero .hero-transport {
+    position: absolute;
+    right: 4%;
+    bottom: 20px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+}
+@media(prefers-reduced-motion:reduce) { .flowing-hero .hero-photo img { transform: none !important; } }
+
+/* Brand tagline: a restrained editorial line reveal and animated gold rule. */
+.home .hero-copy .dream-headline { font-size:clamp(3rem,5.5vw,6rem); line-height:1.02; letter-spacing:-.045em; margin-bottom:22px; max-width:720px; }
+.dream-line { display:block; overflow:hidden; padding-bottom:.1em; }
+.dream-line > span,.dream-line > em { display:block; animation:dream-reveal .95s cubic-bezier(.2,.75,.2,1) both; }
+.dream-accent > em { animation-delay:.16s; }
+.dream-underline { display:block; height:3px; width:clamp(54px,11vw,138px); margin-top:12px; border-radius:99px; background:linear-gradient(90deg,var(--accent),transparent); transform-origin:left; animation:dream-rule .8s .6s both; }
+@keyframes dream-reveal { from { opacity:0; transform:translateY(105%); } to { opacity:1; transform:translateY(0); } }
+@keyframes dream-rule { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media(max-width:760px) { .home .hero-copy .dream-headline { font-size:clamp(2.55rem,8vw,4.2rem); margin-bottom:14px; } }
+@media(max-width:360px) { .home .hero-copy .dream-headline { font-size:2.35rem; } }
+@media(prefers-reduced-motion:reduce) { .dream-line > span,.dream-line > em,.dream-underline { animation:none; } }
